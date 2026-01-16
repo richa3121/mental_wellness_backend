@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Send Sample Mood Data</h2>
+    <button onclick="saveData()">Save Sample Data</button>
+
+    <script>
+        function saveData() {
+            fetch("http://localhost:3000/api/save", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        date: new Date().toLocaleDateString(),
+                        mood: "Happy",
+                        water: 5,
+                        journal: "Feeling good today!"
+                    })
+                })
+                .then(res => res.json())
+                .then(data => alert(JSON.stringify(data)))
+                .catch(err => console.error("Error:", err));
+        }
+    </script>
+
+</body>
+
+</html>
